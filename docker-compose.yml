@@ -1,0 +1,14 @@
+services:
+  odb-app:
+    build: .
+    container_name: odb-app
+    ports:
+      - "8501:8501"
+    volumes:
+      - odb-data:/app/data
+    restart: unless-stopped
+    environment:
+      - TZ=Asia/Shanghai
+
+volumes:
+  odb-data:

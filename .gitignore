@@ -1,0 +1,42 @@
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+*.egg
+dist/
+build/
+
+# Database (keep structure, ignore runtime data)
+data/*.log
+data/streamlit_*.log
+
+# Backups
+backup_before_cleanup/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Docker (local volumes only, keep compose files)
+# No docker ignore here
+
+# Temporary files
+*.tmp
+*.bak
+*.old
+_dup_report.txt
+_dup_output.txt

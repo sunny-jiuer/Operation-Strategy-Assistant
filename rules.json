@@ -1,0 +1,122 @@
+{
+  "platforms": [
+    {
+      "platform_id": "douyin",
+      "name": "抖音",
+      "description": "算法推荐逻辑，重完播率和互动率",
+      "data_fields": [
+        { "key": "play_count", "label": "播放量", "type": "number", "is_enabled": true, "placeholder": "请输入播放量" },
+        { "key": "completion_rate", "label": "完播率(%)", "type": "percent", "is_enabled": true, "placeholder": "如 45" },
+        { "key": "like_count", "label": "点赞数", "type": "number", "is_enabled": true, "placeholder": "请输入点赞数" },
+        { "key": "comment_count", "label": "评论数", "type": "number", "is_enabled": true, "placeholder": "请输入评论数" },
+        { "key": "share_count", "label": "转发数", "type": "number", "is_enabled": true, "placeholder": "请输入转发数" },
+        { "key": "collection_count", "label": "收藏数", "type": "number", "is_enabled": false, "placeholder": "非核心指标（保留）" }
+      ],
+      "judge_rules": {
+        "thresholds": {
+          "initial_pool": 500,
+          "completion_rate_excellent": 30,
+          "completion_rate_good": 20,
+          "like_rate_excellent": 3,
+          "like_rate_good": 1
+        },
+        "active_metrics_for_judge": ["play_count", "completion_rate", "like_count", "comment_count"],
+        "logic_description": "第一步：播放量是否突破500。第二步：完播率>30%为优质，>20%为合格。第三步：点赞率（点赞/播放）>3%为优秀。综合判定信号灯。"
+      }
+    },
+    {
+      "platform_id": "xiaohongshu",
+      "name": "小红书",
+      "description": "搜索+推荐逻辑，重收藏和干货价值",
+      "data_fields": [
+        { "key": "view_count", "label": "浏览量(小眼睛)", "type": "number", "is_enabled": true, "placeholder": "请输入浏览量" },
+        { "key": "like_count", "label": "点赞数", "type": "number", "is_enabled": true, "placeholder": "请输入点赞数" },
+        { "key": "collection_count", "label": "收藏数", "type": "number", "is_enabled": true, "placeholder": "请输入收藏数" },
+        { "key": "comment_count", "label": "评论数", "type": "number", "is_enabled": true, "placeholder": "请输入评论数" },
+        { "key": "share_count", "label": "转发数", "type": "number", "is_enabled": false, "placeholder": "非核心指标（保留）" },
+        { "key": "completion_rate", "label": "完播率(%)", "type": "percent", "is_enabled": false, "placeholder": "非核心指标（保留）" }
+      ],
+      "judge_rules": {
+        "thresholds": {
+          "initial_pool": 200,
+          "collection_like_ratio_excellent": 0.8,
+          "collection_like_ratio_good": 0.4
+        },
+        "active_metrics_for_judge": ["view_count", "collection_count", "like_count", "comment_count"],
+        "logic_description": "第一步：浏览量是否突破200。第二步：收藏数/点赞数 > 0.8 为优质干货，> 0.4 为合格。第三步：评论数反映互动深度。综合判定信号灯。"
+      }
+    },
+    {
+      "platform_id": "wechat_video",
+      "name": "视频号",
+      "description": "社交裂变逻辑，重转发和完播",
+      "data_fields": [
+        { "key": "play_count", "label": "播放量", "type": "number", "is_enabled": true, "placeholder": "请输入播放量" },
+        { "key": "completion_rate", "label": "完播率(%)", "type": "percent", "is_enabled": true, "placeholder": "如 40" },
+        { "key": "like_count", "label": "点赞数", "type": "number", "is_enabled": true, "placeholder": "请输入点赞数" },
+        { "key": "share_count", "label": "转发数", "type": "number", "is_enabled": true, "placeholder": "请输入转发数" },
+        { "key": "comment_count", "label": "评论数", "type": "number", "is_enabled": false, "placeholder": "非核心指标（保留）" },
+        { "key": "collection_count", "label": "收藏数", "type": "number", "is_enabled": false, "placeholder": "非核心指标（保留）" }
+      ],
+      "judge_rules": {
+        "thresholds": {
+          "initial_pool": 300,
+          "completion_rate_excellent": 40,
+          "completion_rate_good": 25,
+          "share_rate_excellent": 5,
+          "share_rate_good": 2
+        },
+        "active_metrics_for_judge": ["play_count", "completion_rate", "share_count", "like_count"],
+        "logic_description": "第一步：播放量是否突破300。第二步：完播率>40%为优质，>25%为合格。第三步：转发率（转发/播放）>5%为优质，>2%为合格。综合判定信号灯。"
+      }
+    }
+  ],
+  "signal_mapping": {
+    "green": {
+      "label": "🟢 绿灯",
+      "description": "内容极佳，完美适配平台算法",
+      "default_action": "全力加码",
+      "task_templates": [
+        "立即复制这个选题，连续发布5-7条同系列内容",
+        "调整发布时间，测试早/中/晚不同时段数据表现",
+        "将该内容同步分发到矩阵的其他账号（差异化翻拍）"
+      ]
+    },
+    "yellow": {
+      "label": "🟡 黄灯",
+      "description": "内容合格但存在优化空间，需调整细节",
+      "default_action": "优化迭代",
+      "task_templates": [
+        "优化开头前3秒，加入更强钩子",
+        "调整视频节奏，删减冗余片段",
+        "更换封面标题，测试点击率",
+        "如果是小红书，尝试将视频脚本转为图文形式"
+      ]
+    },
+    "red": {
+      "label": "🔴 红灯",
+      "description": "未突破初始流量池，形式或定位严重不符",
+      "default_action": "果断放弃/推翻重来",
+      "task_templates": [
+        "放弃该选题，更换全新内容方向",
+        "检查账号标签是否混乱，发布3条垂直内容重新定调",
+        "更换内容形式（如口播改为录屏/图文改为视频）",
+        "绝对不要投流加热，数据已证明不被平台接受"
+      ]
+    }
+  },
+  "content_formats": {
+    "douyin": {
+      "preference": "竖屏快节奏、前3秒强钩子、BGM卡点",
+      "suggestions": "爆款结构：开头痛点+中间干货+结尾引导关注"
+    },
+    "xiaohongshu": {
+      "preference": "图文或慢节奏口播视频、封面精致、清单体标题",
+      "suggestions": "标题带'保姆级/教程/避坑/清单'等关键词，封面用大字报"
+    },
+    "wechat_video": {
+      "preference": "横竖屏皆可、节奏放缓、社交属性强、利他性内容",
+      "suggestions": "封面用红底黄字大字报，口播增加'转发给需要的朋友'引导"
+    }
+  }
+}
